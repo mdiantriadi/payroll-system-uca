@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pilih Slip Gaji</title>
+    <link rel="stylesheet" href="slip_gaji.css">
+    <script src="slip_gaji.js" defer></script>
+</head>
+<body>
+    <aside class="sidebar">
+      
+
+       <div class="sidebar-brand">
+    <img src="/payroll/assets/logo%20UCA.jpg" alt="Logo UCA">
+    <h2 class="sidebar-title">Payroll System</h2>
+</div>
+    <a class="nav-link" href="../dashboard/dashboard.html">Dashboard</a>
+    <a class="nav-link" href="../karyawan/karyawan.html">Data Karyawan</a>
+    <a class="nav-link" href="../jabatan/jabatan.html">Jabatan &amp; Gaji Pokok</a>
+    <a class="nav-link" href="../absensi/absensi.html">Absensi &amp; Lembur</a>
+    <a class="nav-link" href="../absensi/riwayat_absensi.html">
+    Riwayat Absensi
+</a>
+    <a class="nav-link" href="../slip/slip_gaji.html">Slip Gaji</a>
+    <a class="nav-link" href="../kasbon/kasbon.html">Kasbon</a>
+    <a class="nav-link" href="../dashboard/kelola_akun.html">Kelola Akun</a>
+</nav>
+    </aside>
+
+    <main>
+        <header>
+            <h1>Cetak Slip Gaji Karyawan</h1>
+            <p>Pilih karyawan untuk melihat dan mencetak slip gaji bulanan.</p>
+        </header>
+
+        <section>
+            <p id="status" aria-live="polite">Memuat daftar karyawan...</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>NIK</th>
+                        <th>Nama Karyawan</th>
+                        <th>Jabatan</th>
+                        <th>Tanggal Masuk</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="tabel-slip-karyawan"></tbody>
+            </table>
+        </section>
+    </main>
+</body>
+</html>

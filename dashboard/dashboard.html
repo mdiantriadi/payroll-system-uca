@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Penggajian Karyawan Cafe UCA</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <script src="dashboard.js" defer></script>
+    <script src="laporan.js" defer></script>
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <img src="/payroll/assets/logo%20UCA.jpg" alt="Logo UCA">
+            <h2 class="sidebar-title">Payroll System</h2>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a class="nav-link nav-link-active" href="dashboard.html">Dashboard</a>
+            <a class="nav-link" href="../karyawan/karyawan.html">Data Karyawan</a>
+            <a class="nav-link" href="../jabatan/jabatan.html">Jabatan &amp; Gaji Pokok</a>
+            <a class="nav-link" href="../absensi/absensi.html">Absensi &amp; Lembur</a>
+            <a class="nav-link" href="../absensi/riwayat_absensi.html">
+    Riwayat Absensi
+</a>
+            <a class="nav-link" href="../slip/slip_gaji.html">Slip Gaji</a>
+            <a class="nav-link" href="../kasbon/kasbon.html">Kasbon</a>
+            <a class="nav-link" href="kelola_akun.html">Kelola Akun</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <header class="panel page-header">
+            <div class="page-heading">
+                <h1>Penggajian Karyawan Cafe UCA</h1>
+                <p>Ringkasan penggajian karyawan</p>
+            </div>
+
+            <a class="account-summary account-profile-link" href="akun.html">
+                <span class="account-avatar">MO</span>
+                <span class="account-name">
+                    <strong>Manager Operasional</strong>
+                    <small>OPS-MGR</small>
+                </span>
+                <span class="account-arrow" aria-hidden="true">›</span>
+            </a>
+        </header>
+
+        <form id="period-form" class="panel period-form">
+            <label>
+                Bulan
+                <select id="bulan" name="bulan">
+                    <option>Januari</option>
+                    <option>Februari</option>
+                    <option>Maret</option>
+                    <option>April</option>
+                    <option>Mei</option>
+                    <option>Juni</option>
+                    <option>Juli</option>
+                    <option>Agustus</option>
+                    <option>September</option>
+                    <option>Oktober</option>
+                    <option>November</option>
+                    <option>Desember</option>
+                </select>
+            </label>
+
+            <label>
+                Tahun
+                <input id="tahun" name="tahun" type="number" min="2000" max="2100">
+            </label>
+
+            <button type="submit">Tampilkan</button>
+            <button type="button" id="unduh-excel">Unduh Excel</button>
+            <button type="button" id="unduh-pdf">Cetak / Simpan PDF</button>
+        </form>
+
+        <p id="status" class="status-message" aria-live="polite">
+            Memuat ringkasan...
+        </p>
+
+        <section class="panel salary-summary">
+            <p id="periode" class="summary-label">Total gaji bersih</p>
+            <p id="total-gaji" class="summary-total">Rp 0</p>
+
+            <div class="payment-summary">
+                <div>
+                    <p class="summary-label">Sudah dibayar</p>
+                    <p id="sudah-dibayar" class="payment-amount">Rp 0</p>
+                </div>
+
+                <div>
+                    <p class="summary-label">Belum dibayar</p>
+                    <p id="belum-dibayar" class="payment-amount">Rp 0</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="metrics-grid">
+            <article class="panel metric-card">
+                <p>Jumlah karyawan</p>
+                <p id="jumlah-karyawan" class="metric-value">0</p>
+            </article>
+
+            <article class="panel metric-card">
+                <p>Bonus lembur</p>
+                <p id="total-bonus" class="metric-value">Rp 0</p>
+            </article>
+
+            <article class="panel metric-card">
+                <p>Potongan kasbon</p>
+                <p id="total-kasbon" class="metric-value">Rp 0</p>
+            </article>
+
+            <article class="panel metric-card">
+                <p>Hari alpa</p>
+                <p id="total-alpa" class="metric-value">0</p>
+            </article>
+
+            <article class="panel metric-card">
+                <p>Izin + sakit</p>
+                <p id="total-izin-sakit" class="metric-value">0</p>
+            </article>
+        </section>
+
+        <section class="panel list-panel">
+            <h2>Total gaji per jabatan</h2>
+            <div id="daftar-gaji-jabatan"></div>
+        </section>
+
+        <section class="panel list-panel">
+            <h2>Jadwal Libur Mingguan</h2>
+            <div id="daftar-jadwal-libur"></div>
+        </section>
+
+        <section class="panel detail-panel">
+            <div class="detail-header">
+                <h2>Rincian per karyawan</h2>
+                <p>Data kehadiran dan gaji untuk periode yang dipilih.</p>
+
+                <form id="search-form" class="search-form">
+                    <input
+                        id="cari-karyawan"
+                        type="search"
+                        placeholder="Cari nama atau jabatan"
+                    >
+                    <button type="submit">Cari</button>
+                </form>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nama</th>
+                            <th>Jabatan</th>
+                            <th>Hadir</th>
+                            <th>Sakit</th>
+                            <th>Izin</th>
+                            <th>Alpa</th>
+                            <th>Bonus lembur</th>
+                            <th>Kasbon</th>
+                            <th>Gaji bersih</th>
+                            <th>Status</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabel-rincian-karyawan"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

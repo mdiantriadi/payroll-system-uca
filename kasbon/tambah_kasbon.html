@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Input Kasbon - Payroll System</title>
+
+    <link rel="stylesheet" href="tambah_kasbon.css">
+    <script src="tambah_kasbon.js?v=1" defer></script>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <img src="/payroll/assets/logo%20UCA.jpg" alt="Logo UCA">
+            <h2 class="sidebar-title">Payroll System</h2>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a class="nav-link" href="../dashboard/dashboard.html">Dashboard</a>
+            <a class="nav-link" href="../karyawan/karyawan.html">Data Karyawan</a>
+            <a class="nav-link" href="../jabatan/jabatan.html">Jabatan &amp; Gaji Pokok</a>
+            <a class="nav-link" href="../absensi/absensi.html">Absensi &amp; Lembur</a>
+            <a class="nav-link" href="../absensi/riwayat_absensi.html">
+    Riwayat Absensi
+</a>
+            <a class="nav-link" href="../slip/slip_gaji.html">Slip Gaji</a>
+            <a class="nav-link nav-link-active" href="kasbon.html">Kasbon</a>
+            <a class="nav-link" href="../dashboard/kelola_akun.html">Kelola Akun</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="page-header">
+            <div>
+                <h1>Input Kasbon Karyawan</h1>
+                <p>Catat pinjaman dan cicilan karyawan Cafe UCA.</p>
+            </div>
+        </header>
+
+        <section class="form-card">
+
+            <h2>Formulir Kasbon</h2>
+
+            <p id="status" aria-live="polite">
+                Memuat daftar karyawan...
+            </p>
+
+            <form id="form-kasbon">
+
+                <label for="id-karyawan">
+                    Pilih Karyawan
+                </label>
+
+                <select
+                    id="id-karyawan"
+                    name="id_karyawan"
+                    required
+                >
+                    <option value="">Memuat karyawan...</option>
+                </select>
+
+                <small id="info-kelayakan" aria-live="polite">
+                    Kasbon tersedia setelah masa kerja minimal 1 tahun.
+                </small>
+
+                <label for="tanggal-kasbon">
+                    Tanggal Kasbon
+                </label>
+
+                <input
+                    id="tanggal-kasbon"
+                    name="tanggal_kasbon"
+                    type="date"
+                    required
+                >
+
+                <label for="nominal-kasbon">
+                    Nominal Kasbon (Rp)
+                </label>
+
+                <input
+                    id="nominal-kasbon"
+                    name="nominal_kasbon"
+                    type="number"
+                    min="1"
+                    step="1"
+                    placeholder="Contoh: 1200000"
+                    required
+                >
+
+                <label for="cicilan-per-bulan">
+                    Cicilan per Bulan (Rp)
+                </label>
+
+                <input
+                    id="cicilan-per-bulan"
+                    name="cicilan_per_bulan"
+                    type="number"
+                    min="1"
+                    step="1"
+                    placeholder="Contoh: 300000"
+                    required
+                >
+
+                <label for="keterangan">
+                    Keterangan
+                </label>
+
+                <textarea
+                    id="keterangan"
+                    name="keterangan"
+                    rows="3"
+                    maxlength="255"
+                    placeholder="Keterangan kasbon (opsional)"
+                ></textarea>
+
+                <section class="preview-kasbon">
+                    <h3>Ringkasan Cicilan</h3>
+
+                    <div class="preview-row">
+                        <span>Total Kasbon</span>
+                        <strong id="preview-total">Rp 0</strong>
+                    </div>
+
+                    <div class="preview-row">
+                        <span>Cicilan per Bulan</span>
+                        <strong id="preview-cicilan">Rp 0</strong>
+                    </div>
+
+                    <div class="preview-row">
+                        <span>Jumlah Cicilan</span>
+                        <strong id="preview-jumlah">0 Bulan</strong>
+                    </div>
+
+                    <div class="preview-row">
+                        <span>Cicilan Terakhir</span>
+                        <strong id="preview-terakhir">Rp 0</strong>
+                    </div>
+                </section>
+
+                <div class="form-actions">
+                    <a href="kasbon.html">
+                        Batal
+                    </a>
+
+                    <button type="submit">
+                        Simpan Kasbon
+                    </button>
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

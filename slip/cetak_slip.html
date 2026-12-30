@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slip Gaji Karyawan</title>
+    <link rel="stylesheet" href="cetak_slip.css">
+    <script src="cetak_slip.js?v=2" defer></script>
+</head>
+<body>
+    <main>
+        <section class="slip-card">
+            <header class="slip-header">
+                <div>
+                    <h1>SLIP GAJI KARYAWAN</h1>
+                    <p>Café &amp; Eatery Payroll System</p>
+                </div>
+
+                <form id="periode-form" class="no-print">
+                    <label for="bulan">Periode</label>
+                    <select id="bulan" name="bulan">
+                        <option>Januari</option>
+                        <option>Februari</option>
+                        <option>Maret</option>
+                        <option>April</option>
+                        <option>Mei</option>
+                        <option>Juni</option>
+                        <option>Juli</option>
+                        <option>Agustus</option>
+                        <option>September</option>
+                        <option>Oktober</option>
+                        <option>November</option>
+                        <option>Desember</option>
+                    </select>
+
+                    <input
+                        id="tahun"
+                        name="tahun"
+                        type="number"
+                        min="2000"
+                        max="2100"
+                        aria-label="Tahun"
+                    >
+
+                    <button type="submit">Tampilkan</button>
+                </form>
+            </header>
+
+            <p id="status" class="status-message" aria-live="polite">
+                Memuat slip gaji...
+            </p>
+
+            <section class="employee-info">
+                <div>
+                    <p class="field-label">NIK</p>
+                    <p id="nik"></p>
+
+                    <p class="field-label">Nama Karyawan</p>
+                    <p id="nama-karyawan"></p>
+                </div>
+
+                <div>
+                    <p class="field-label">Jabatan</p>
+                    <p id="nama-jabatan"></p>
+
+                    <p class="field-label">Status &amp; Masa Kerja</p>
+                    <p id="status-loyalitas"></p>
+                </div>
+            </section>
+
+            <section class="slip-section">
+                <h2>Rekap Kehadiran</h2>
+
+                <div class="attendance-grid">
+                    <div>
+                        <span>Hadir</span>
+                        <strong id="hadir">0 Hari</strong>
+                    </div>
+                    <div>
+                        <span>Sakit</span>
+                        <strong id="sakit">0 Hari</strong>
+                    </div>
+                    <div>
+                        <span>Izin</span>
+                        <strong id="izin">0 Hari</strong>
+                    </div>
+                    <div>
+                        <span>Cuti Bulan Ini</span>
+                        <strong id="cuti-bulan-ini">0 Hari</strong>
+                    </div>
+                    <div>
+                        <span>Alpa</span>
+                        <strong id="alpa">0 Hari</strong>
+                    </div>
+                </div>
+            </section>
+
+            <section class="slip-section leave-balance-section">
+                <h2>Saldo Cuti Tahunan</h2>
+
+                <p id="status-cuti-tahunan" class="leave-status">
+                    Memuat saldo cuti...
+                </p>
+
+                <div class="attendance-grid leave-grid">
+                    <div>
+                        <span>Jatah Periode Ini</span>
+                        <strong id="jatah-cuti-tahun-ini">0 Hari</strong>
+                    </div>
+                    <div>
+                        <span>Sisa Dibawa dari Sebelumnya</span>
+                        <strong id="sisa-cuti-sebelumnya">0 Hari</strong>
+                    </div>
+                    <div>
+                        <span>Terpakai Siklus Ini</span>
+                        <strong id="cuti-terpakai-siklus-ini">0 Hari</strong>
+                    </div>
+                    <div>
+                        <span>Total Sisa Cuti</span>
+                        <strong id="sisa-cuti-total">0 Hari</strong>
+                    </div>
+                </div>
+            </section>
+
+            <section class="slip-section">
+                <h2>Rincian Keuangan</h2>
+
+                <div class="money-row">
+                    <span>Gaji Pokok</span>
+                    <strong id="gaji-pokok"></strong>
+                </div>
+
+                <div class="money-row">
+                    <span>Tunjangan Jabatan</span>
+                    <strong id="tunjangan-jabatan"></strong>
+                </div>
+
+                <div class="money-row">
+                    <span>Bonus Lembur</span>
+                    <strong id="bonus-lembur"></strong>
+                </div>
+
+                <div class="money-row" id="baris-bonus-loyalitas">
+                    <span>Bonus Loyalitas</span>
+                    <strong id="bonus-loyalitas"></strong>
+                </div>
+
+                <div class="money-row">
+                    <span>Potongan Kasbon</span>
+                    <strong id="potongan-kasbon"></strong>
+                </div>
+            </section>
+
+            <section class="total-section">
+                <div>
+                    <p>Total Gaji Bersih</p>
+                    <strong>Diterima Karyawan</strong>
+                </div>
+                <strong id="total-gaji-bersih"></strong>
+            </section>
+
+            <p class="payment-status">
+                Status pembayaran:
+                <strong id="status-pembayaran"></strong>
+            </p>
+
+            <footer class="slip-actions no-print">
+                <a href="slip_gaji.html">Kembali</a>
+                <button id="tombol-cetak" type="button">
+                    Cetak / Simpan PDF
+                </button>
+            </footer>
+        </section>
+    </main>
+</body>
+</html>

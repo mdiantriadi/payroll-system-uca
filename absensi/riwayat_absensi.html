@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riwayat Absensi - Payroll System</title>
+
+    <link rel="stylesheet" href="riwayat_absensi.css">
+    <script src="riwayat_absensi.js?v=1" defer></script>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <img src="/payroll/assets/logo%20UCA.jpg" alt="Logo UCA">
+            <h2 class="sidebar-title">Payroll System</h2>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a class="nav-link" href="../dashboard/dashboard.html">
+                Dashboard
+            </a>
+
+            <a class="nav-link" href="../karyawan/karyawan.html">
+                Data Karyawan
+            </a>
+
+            <a class="nav-link" href="../jabatan/jabatan.html">
+                Jabatan &amp; Gaji Pokok
+            </a>
+
+            <a class="nav-link" href="absensi.html">
+                Absensi &amp; Lembur
+            </a>
+
+            <a class="nav-link nav-link-active"
+               href="riwayat_absensi.html"
+               aria-current="page">
+                Riwayat Absensi
+            </a>
+
+            <a class="nav-link" href="../slip/slip_gaji.html">
+                Slip Gaji
+            </a>
+
+            <a class="nav-link" href="../kasbon/kasbon.html">
+                Kasbon
+            </a>
+
+            <a class="nav-link" href="../dashboard/kelola_akun.html">
+                Kelola Akun
+            </a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="page-header">
+            <div>
+                <h1>Riwayat Perubahan Absensi</h1>
+                <p>
+                    Pantau penambahan, edit, dan penghapusan
+                    data absensi karyawan.
+                </p>
+            </div>
+
+            <a class="back-link" href="absensi.html">
+                Kembali ke Absensi
+            </a>
+        </header>
+
+        <section class="filter-panel">
+            <form id="filter-riwayat">
+
+                <div class="filter-field">
+                    <label for="filter-bulan">Bulan</label>
+                    <select id="filter-bulan" name="bulan">
+                        <option value="">Semua Bulan</option>
+                        <option>Januari</option>
+                        <option>Februari</option>
+                        <option>Maret</option>
+                        <option>April</option>
+                        <option>Mei</option>
+                        <option>Juni</option>
+                        <option>Juli</option>
+                        <option>Agustus</option>
+                        <option>September</option>
+                        <option>Oktober</option>
+                        <option>November</option>
+                        <option>Desember</option>
+                    </select>
+                </div>
+
+                <div class="filter-field">
+                    <label for="filter-tahun">Tahun</label>
+                    <input
+                        id="filter-tahun"
+                        name="tahun"
+                        type="number"
+                        min="2000"
+                        max="2100"
+                        required
+                    >
+                </div>
+
+                <div class="filter-field">
+                    <label for="filter-search">Cari Nama</label>
+                    <input
+                        id="filter-search"
+                        name="search"
+                        type="search"
+                        placeholder="Nama karyawan atau admin"
+                    >
+                </div>
+
+                <button type="submit">
+                    Tampilkan
+                </button>
+            </form>
+        </section>
+
+        <section class="list-panel">
+            <h2>Daftar Riwayat</h2>
+
+            <p id="status" aria-live="polite">
+                Memuat riwayat absensi...
+            </p>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Waktu</th>
+                            <th>Admin</th>
+                            <th>Karyawan</th>
+                            <th>Bulan</th>
+                            <th>Tahun</th>
+                            <th>Aksi Perubahan</th>
+                            <th>Detail</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tabel-riwayat"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="detail-riwayat" class="detail-panel" hidden>
+            <div class="detail-header">
+                <h2 id="judul-detail">Detail Perubahan</h2>
+                <button id="tutup-detail" type="button">
+                    Tutup
+                </button>
+            </div>
+
+            <p id="info-detail" aria-live="polite"></p>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Data</th>
+                            <th>Sebelum</th>
+                            <th>Sesudah</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tabel-perubahan"></tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+</body>
+</html>

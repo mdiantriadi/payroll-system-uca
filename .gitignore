@@ -1,0 +1,11 @@
+config.local.php
+.env
+.env.*
+!.env.example
+*.sql
+*.sql.gz
+*.zip
+*.log
+*.bak
+.vscode/
+.idea/

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Akun - Payroll System</title>
+    <link rel="stylesheet" href="login.css">
+    <link rel="stylesheet" href="daftar.css">
+    <script src="daftar.js?v=3" defer></script>
+</head>
+<body>
+    <main class="login-card">
+        <header class="login-header">
+            <h1>Buat Akun</h1>
+            <p>Daftar sebagai pengelola Payroll Cafe UCA</p>
+        </header>
+
+        <p id="status" aria-live="polite"></p>
+
+        <form id="daftar-form">
+            <label for="nama-lengkap">Nama Lengkap</label>
+            <input
+                id="nama-lengkap"
+                name="nama_lengkap"
+                type="text"
+                maxlength="100"
+                autocomplete="name"
+                required
+            >
+
+            <label for="username">Username</label>
+            <input
+                id="username"
+                name="username"
+                type="text"
+                minlength="3"
+                maxlength="50"
+                pattern="[A-Za-z0-9._-]+"
+                autocomplete="username"
+                required
+            >
+
+            <label for="password">Password</label>
+            <input
+                id="password"
+                name="password"
+                type="password"
+                minlength="8"
+                autocomplete="new-password"
+                required
+            >
+
+            <label for="konfirmasi-password">Konfirmasi Password</label>
+            <input
+                id="konfirmasi-password"
+                name="konfirmasi_password"
+                type="password"
+                minlength="8"
+                autocomplete="new-password"
+                required
+            >
+
+            <label id="label-captcha" for="jawaban-captcha">
+                Memuat pertanyaan verifikasi...
+            </label>
+            <input
+                id="jawaban-captcha"
+                name="jawaban_captcha"
+                type="number"
+                inputmode="numeric"
+                required
+            >
+
+            <button type="submit">Daftar</button>
+        </form>
+
+        <p class="register-prompt">
+            Sudah punya akun?
+            <a href="login.html">Masuk di sini</a>
+        </p>
+
+        <footer>
+            &copy; 2026 db_payroll_sistem
+        </footer>
+    </main>
+</body>
+</html>

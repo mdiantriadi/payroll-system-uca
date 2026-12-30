@@ -1,0 +1,46 @@
+#daftar-form {
+    display: grid;
+    gap: 10px;
+}
+
+#daftar-form label {
+    margin-top: 8px;
+    color: #374151;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+#daftar-form input {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font: inherit;
+}
+
+#daftar-form input:focus {
+    outline: 2px solid #116b5d;
+    outline-offset: 1px;
+}
+
+#daftar-form button {
+    min-height: 44px;
+    margin-top: 14px;
+    border: 0;
+    border-radius: 8px;
+    background: #116b5d;
+    color: white;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#daftar-form button:hover {
+    background: #0d594e;
+}
+
+#daftar-form button:disabled {
+    cursor: wait;
+    opacity: 0.65;
+}

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Payroll System</title>
+    <link rel="stylesheet" href="login.css">
+    <script src="login.js?v=3" defer></script>
+</head>
+<body>
+    <main class="login-card">
+        <header class="login-header">
+            <h1>Payroll System</h1>
+            <p>Portal Akses Manager Operasional</p>
+        </header>
+
+        <p id="status" aria-live="polite"></p>
+
+        <form id="login-form">
+            <label for="username">Username</label>
+            <input
+                id="username"
+                name="username"
+                type="text"
+                placeholder="Masukkan username"
+                autocomplete="username"
+                required
+            >
+
+            <label for="password">Password</label>
+            <input
+                id="password"
+                name="password"
+                type="password"
+                placeholder="Masukkan password"
+                autocomplete="current-password"
+                required
+            >
+
+            <button type="submit">Masuk ke Sistem</button>
+        </form>
+
+        <p class="register-prompt">
+            Belum punya akun?
+            <a href="daftar.html">Daftar di sini</a>
+        </p>
+
+        <footer>
+            &copy; 2026 db_payroll_sistem
+        </footer>
+    </main>
+</body>
+</html>

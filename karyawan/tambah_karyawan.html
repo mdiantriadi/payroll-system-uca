@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tambah Karyawan - Payroll System</title>
+    <link rel="stylesheet" href="tambah_karyawan.css">
+    <script src="tambah_karyawan.js" defer></script>
+</head>
+<body>
+    <aside class="sidebar">
+       <div class="sidebar-brand">
+    <img src="/payroll/assets/logo%20UCA.jpg" alt="Logo UCA">
+    <h2 class="sidebar-title">Payroll System</h2>
+</div>
+
+       <nav class="sidebar-nav">
+    <a class="nav-link" href="../dashboard/dashboard.html">Dashboard</a>
+    <a class="nav-link" href="../karyawan/karyawan.html">Data Karyawan</a>
+    <a class="nav-link" href="../jabatan/jabatan.html">Jabatan &amp; Gaji Pokok</a>
+    <a class="nav-link" href="../absensi/absensi.html">Absensi &amp; Lembur</a>
+    <a class="nav-link" href="../absensi/riwayat_absensi.html">
+    Riwayat Absensi
+</a>
+    <a class="nav-link" href="../slip/slip_gaji.html">Slip Gaji</a>
+    <a class="nav-link" href="../kasbon/kasbon.html">Kasbon</a>
+    <a class="nav-link" href="kelola_akun.html">Kelola Akun</a>
+</nav>
+    </aside>
+
+    <main class="main-content">
+        <header class="page-header">
+            <h1>Tambah Data Karyawan Baru</h1>
+            <p>Isi informasi karyawan yang akan ditambahkan.</p>
+        </header>
+
+        <section class="form-card">
+            <p id="status" aria-live="polite"></p>
+
+            <form id="form-tambah-karyawan">
+                <label for="nik">NIK</label>
+                <input
+                    type="text"
+                    id="nik"
+                    name="nik"
+                    required
+                    placeholder="Contoh: MGR004 / KSR004"
+                >
+
+                <label for="nama-karyawan">Nama Karyawan</label>
+                <input
+                    type="text"
+                    id="nama-karyawan"
+                    name="nama_karyawan"
+                    required
+                    placeholder="Nama lengkap"
+                >
+
+                <label for="jenis-kelamin">Jenis Kelamin</label>
+                <select id="jenis-kelamin" name="jenis_kelamin" required>
+                    <option value="L">Laki-laki (L)</option>
+                    <option value="P">Perempuan (P)</option>
+                </select>
+
+                <label for="id-jabatan">Jabatan</label>
+                <select id="id-jabatan" name="id_jabatan" required>
+                    <option value="">Memuat daftar jabatan...</option>
+                </select>
+
+                <label for="tanggal-masuk">Tanggal Masuk</label>
+                <input
+                    type="date"
+                    id="tanggal-masuk"
+                    name="tanggal_masuk"
+                    required
+                >
+
+                <label for="no-telepon">No. Telepon</label>
+                <input
+                    type="text"
+                    id="no-telepon"
+                    name="no_telepon"
+                    placeholder="08xxxxxxxxxx"
+                >
+
+                <label for="alamat">Alamat</label>
+                <textarea
+                    id="alamat"
+                    name="alamat"
+                    rows="3"
+                    placeholder="Alamat lengkap"
+                ></textarea>
+
+                <div class="form-actions">
+                    <a class="button-cancel" href="karyawan.html">Batal</a>
+                    <button type="submit">Simpan Data</button>
+                </div>
+            </form>
+        </section>
+    </main>
+</body>
+</html>

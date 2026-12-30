@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Absensi &amp; Lembur</title>
+    <link rel="stylesheet" href="absensi.css">
+    <script src="absensi.js?v=7" defer></script>
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <img src="/payroll/assets/logo%20UCA.jpg" alt="Logo UCA">
+            <h2 class="sidebar-title">Payroll System</h2>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a class="nav-link" href="../dashboard/dashboard.html">Dashboard</a>
+            <a class="nav-link" href="../karyawan/karyawan.html">Data Karyawan</a>
+            <a class="nav-link" href="../jabatan/jabatan.html">Jabatan &amp; Gaji Pokok</a>
+            <a class="nav-link nav-link-active" href="absensi.html">Absensi &amp; Lembur</a>
+            <a class="nav-link" href="../slip/slip_gaji.html">Slip Gaji</a>
+            <a class="nav-link" href="../kasbon/kasbon.html">Kasbon</a>
+            <a class="nav-link" href="kelola_akun.html">Kelola Akun</a>
+        </nav>
+    </aside>
+
+    <main>
+        <header>
+            <div>
+                <h1>Manajemen Absensi, Cuti &amp; Lembur</h1>
+                <p>Catatan kehadiran, cuti, kasbon, dan bonus lembur karyawan.</p>
+            </div>
+
+            <a class="add-link" href="tambah_absensi.html">
+                Input Absensi Baru
+            </a>
+        </header>
+
+        <section>
+            <form id="filter-absensi" class="filter-controls">
+                <label for="filter-bulan">Bulan</label>
+                <select id="filter-bulan">
+                    <option>Januari</option>
+                    <option>Februari</option>
+                    <option>Maret</option>
+                    <option>April</option>
+                    <option>Mei</option>
+                    <option>Juni</option>
+                    <option>Juli</option>
+                    <option>Agustus</option>
+                    <option>September</option>
+                    <option>Oktober</option>
+                    <option>November</option>
+                    <option>Desember</option>
+                </select>
+
+                <label for="filter-tahun">Tahun</label>
+                <input
+                    id="filter-tahun"
+                    type="number"
+                    min="2000"
+                    max="2100"
+                    required
+                >
+
+                <button type="submit">Tampilkan</button>
+            </form>
+
+            <p id="status" aria-live="polite">Memuat data absensi...</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nama Karyawan</th>
+                        <th>Jabatan</th>
+                        <th>Bulan</th>
+                        <th>Tahun</th>
+                        <th>Hadir</th>
+                        <th>Sakit</th>
+                        <th>Izin</th>
+                        <th>Cuti</th>
+                        <th>Alpa</th>
+                        <th>Bonus Lembur</th>
+                        <th>Potongan Kasbon</th>
+                        <th>Status Input</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="tabel-absensi"></tbody>
+            </table>
+        </section>
+    </main>
+</body>
+</html>

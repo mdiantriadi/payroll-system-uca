@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manajemen Kasbon - Payroll System</title>
+    <link rel="stylesheet" href="kasbon.css">
+    <script src="kasbon.js?v=1" defer></script>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <img src="/payroll/assets/logo%20UCA.jpg" alt="Logo UCA">
+            <h2 class="sidebar-title">Payroll System</h2>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a class="nav-link" href="../dashboard/dashboard.html">Dashboard</a>
+            <a class="nav-link" href="../karyawan/karyawan.html">Data Karyawan</a>
+            <a class="nav-link" href="../jabatan/jabatan.html">Jabatan &amp; Gaji Pokok</a>
+            <a class="nav-link" href="../absensi/absensi.html">Absensi &amp; Lembur</a>
+            <a class="nav-link" href="../absensi/riwayat_absensi.html">
+    Riwayat Absensi
+</a>
+            <a class="nav-link" href="../slip/slip_gaji.html">Slip Gaji</a>
+            <a class="nav-link nav-link-active" href="kasbon.html">Kasbon</a>
+            <a class="nav-link" href="../dashboard/kelola_akun.html">Kelola Akun</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="page-header">
+            <div>
+                <h1>Manajemen Kasbon</h1>
+                <p>Kelola pinjaman dan cicilan karyawan Cafe UCA.</p>
+            </div>
+
+            <a class="add-link" id="tombol-tambah" href="tambah_kasbon.html">
+                + Input Kasbon
+            </a>
+        </header>
+
+        <section class="summary-grid">
+            <div class="summary-card">
+                <p>Total Kasbon</p>
+                <strong id="total-kasbon">Rp 0</strong>
+            </div>
+
+            <div class="summary-card">
+                <p>Total Terbayar</p>
+                <strong id="total-terbayar">Rp 0</strong>
+            </div>
+
+            <div class="summary-card">
+                <p>Sisa Kasbon</p>
+                <strong id="total-sisa">Rp 0</strong>
+            </div>
+
+            <div class="summary-card">
+                <p>Kasbon Aktif</p>
+                <strong id="jumlah-aktif">0</strong>
+            </div>
+        </section>
+
+        <section class="list-panel">
+            <div class="list-header">
+                <h2>Daftar Kasbon Karyawan</h2>
+
+                <input
+                    id="cari-kasbon"
+                    type="search"
+                    placeholder="Cari nama karyawan..."
+                    aria-label="Cari nama karyawan"
+                >
+            </div>
+
+            <p id="status" aria-live="polite">
+                Memuat data kasbon...
+            </p>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nama Karyawan</th>
+                            <th>Jabatan</th>
+                            <th>Tanggal Kasbon</th>
+                            <th>Nominal Kasbon</th>
+                            <th>Cicilan / Bulan</th>
+                            <th>Terbayar</th>
+                            <th>Sisa</th>
+                            <th>Status</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tabel-kasbon"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="detail-panel" id="detail-kasbon" hidden>
+            <div class="list-header">
+                <h2 id="judul-detail">Riwayat Cicilan</h2>
+
+                <button id="tutup-detail" type="button">
+                    Tutup
+                </button>
+            </div>
+
+            <p id="status-detail" aria-live="polite"></p>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Periode</th>
+                            <th>Nominal Cicilan</th>
+                            <th>Status</th>
+                            <th>Tanggal Bayar</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tabel-cicilan"></tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,430 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    background-color: #f3f4f6;
+    background-image:
+        linear-gradient(rgba(243, 244, 246, 0.82), rgba(243, 244, 246, 0.82)),
+        url("https://uca.ac.id/DSC06346.jpg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: #111827;
+    font-family: Arial, sans-serif;
+}
+
+.sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 10;
+    width: 256px;
+    overflow-y: auto;
+    padding: 24px;
+    background: rgba(17, 107, 93, 0.72);
+    color: white;
+}
+
+.sidebar-title {
+    margin: 0 0 32px;
+    font-size: 26px;
+}
+
+.sidebar-nav {
+    display: grid;
+    gap: 8px;
+}
+
+.nav-link {
+    display: block;
+    padding: 14px 16px;
+    border-radius: 9px;
+    color: white;
+    text-decoration: none;
+}
+
+.nav-link:hover,
+.nav-link-active {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.main-content {
+    display: grid;
+    gap: 24px;
+    min-width: 0;
+    margin-left: 256px;
+    padding: 24px 32px;
+}
+
+.panel {
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.88);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.page-header,
+.period-form,
+.list-panel {
+    padding: 20px;
+}
+
+.page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.page-heading {
+    min-width: 0;
+}
+
+.page-header h1,
+.list-panel h2,
+.detail-header h2 {
+    margin: 0 0 8px;
+    color: #1f2937;
+}
+
+.page-header p,
+.detail-header p {
+    margin: 0;
+    color: #6b7280;
+}
+
+.account-profile {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.account-summary {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.75);
+    cursor: pointer;
+    list-style: none;
+}
+
+.account-summary::-webkit-details-marker {
+    display: none;
+}
+
+.account-avatar {
+    display: grid;
+    width: 42px;
+    height: 42px;
+    place-items: center;
+    border-radius: 50%;
+    background: #116b5d;
+    color: white;
+    font-weight: 700;
+}
+
+.account-name {
+    display: grid;
+    gap: 3px;
+    color: #1f2937;
+    font-size: 13px;
+}
+
+.account-name small {
+    color: #6b7280;
+}
+
+.account-arrow {
+    color: #6b7280;
+}
+
+.account-details {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    z-index: 20;
+    display: grid;
+    min-width: 240px;
+    gap: 8px;
+    padding: 16px;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.96);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    color: #4b5563;
+    font-size: 13px;
+}
+
+.account-details strong {
+    color: #1f2937;
+    font-size: 14px;
+}
+
+.period-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 16px;
+}
+
+.period-form label {
+    display: grid;
+    gap: 6px;
+    font-size: 14px;
+}
+
+input,
+select,
+button {
+    min-height: 42px;
+    padding: 9px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    background: white;
+    font: inherit;
+}
+
+button {
+    border-color: #065f46;
+    background: #065f46;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #064e3b;
+}
+
+.status-message {
+    margin: -8px 0 0;
+    color: #6b7280;
+    font-size: 14px;
+}
+
+.salary-summary {
+    padding: 28px;
+    background: rgba(6, 95, 70, 0.88);
+    color: white;
+}
+
+.summary-label {
+    margin: 0;
+    color: #d1fae5;
+}
+
+.summary-total {
+    margin: 8px 0 20px;
+    font-size: 38px;
+    font-weight: bold;
+}
+
+.payment-summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+}
+
+.payment-amount {
+    margin: 4px 0 0;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.metric-card {
+    padding: 20px;
+}
+
+.metric-card p:first-child {
+    margin: 0;
+    color: #6b7280;
+}
+
+.metric-value {
+    margin: 14px 0 0;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.list-panel h2 {
+    font-size: 20px;
+}
+
+#daftar-gaji-jabatan,
+#daftar-jadwal-libur {
+    display: grid;
+}
+
+#daftar-gaji-jabatan {
+    gap: 12px;
+}
+
+#daftar-jadwal-libur {
+    max-height: 220px;
+    gap: 0;
+    overflow-y: auto;
+    padding-right: 8px;
+}
+
+.empty-message {
+    margin: 0;
+    color: #6b7280;
+    font-size: 14px;
+}
+
+.job-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #e5e7eb;
+    font-size: 14px;
+}
+
+.job-name {
+    color: #4b5563;
+}
+
+.job-total {
+    color: #111827;
+    font-weight: 600;
+}
+
+.schedule-row {
+    padding: 4px 0;
+    border-bottom: 1px solid #e5e7eb;
+    line-height: 1.3;
+}
+
+.schedule-name {
+    margin: 0;
+    color: #1f2937;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.schedule-detail {
+    margin: 2px 0 0;
+    color: #6b7280;
+    font-size: 12px;
+    line-height: 1.3;
+}
+
+.detail-panel {
+    overflow: hidden;
+}
+
+.detail-header {
+    padding: 20px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.search-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.table-container {
+    overflow-x: auto;
+    padding: 16px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 14px;
+}
+
+th,
+td {
+    padding: 10px;
+    border-bottom: 1px solid #e5e7eb;
+    white-space: nowrap;
+}
+
+th {
+    color: #6b7280;
+}
+
+.empty-cell {
+    padding: 16px;
+    color: #6b7280;
+    text-align: center;
+}
+
+.detail-row:hover {
+    background: rgba(249, 250, 251, 0.75);
+}
+
+.detail-cell {
+    padding: 8px;
+    white-space: nowrap;
+}
+
+@media (max-width: 1000px) {
+    .metrics-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .sidebar {
+        position: static;
+        width: auto;
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 16px;
+    }
+
+    .page-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .account-details {
+        right: auto;
+        left: 0;
+    }
+
+    .metrics-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 32px;
+}
+
+.sidebar-brand img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    flex-shrink: 0;
+    border-radius: 50%;
+    padding: 4px;
+    background: white;
+}
+
+.sidebar-title {
+    margin: 0;
+    font-size: 22px;
+    line-height: 1.2;
+}

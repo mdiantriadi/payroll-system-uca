@@ -1,0 +1,75 @@
+.account-management-panel {
+    overflow-x: auto;
+    padding: 20px;
+}
+
+#status-kelola-akun {
+    margin: 0 0 16px;
+    color: #4b5563;
+}
+
+.account-management-panel select {
+    min-width: 190px;
+}
+
+.account-management-panel button {
+    min-height: auto;
+    padding: 8px 12px;
+    border: 0;
+    border-radius: 7px;
+    background: #116b5d;
+    color: white;
+    cursor: pointer;
+}
+
+.account-management-panel button:hover {
+    background: #0d594e;
+}
+
+.account-management-panel button:disabled {
+    cursor: wait;
+    opacity: 0.65;
+}
+
+@media (max-width: 600px) {
+    .account-management-panel {
+        padding: 14px;
+    }
+}
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 32px;
+}
+
+.sidebar-brand img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    flex-shrink: 0;
+    border-radius: 50%;
+    padding: 4px;
+    background: white;
+}
+
+.sidebar-title {
+    margin: 0;
+    font-size: 22px;
+    line-height: 1.2;
+}
+
+.tombol-tambah-akun {
+    display: inline-block;
+    padding: 12px 18px;
+    border-radius: 10px;
+    background: #116b5d;
+    color: white;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.tombol-tambah-akun:hover {
+    background: #0d594e;
+}
